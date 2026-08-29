@@ -222,7 +222,7 @@ export const HtmlMultiSelect = () => {
         multiple
         id="country_multiple"
         name="country_multiple"
-        className="w-full min-h-[120px] border-2 border-[#c9a227] rounded-lg p-2 text-[#6b4226] text-[15px] focus:outline-none focus:ring-2 focus:ring-[#c9a227]"
+        className="w-full min-h-[120px] border-2 border-[#c9a227] rounded-lg p-2 text-[#6b4226] text-[15px] focus:outline-hidden focus:ring-2 focus:ring-[#c9a227]"
         value={selected}
         onChange={handleChange}
       >

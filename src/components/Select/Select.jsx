@@ -81,9 +81,9 @@ const Select = forwardRef(({
   };
 
   const triggerClasses = cn(
-    'relative flex rtl:flex-row-reverse rtl:text-right w-full items-center justify-between rounded-lg shadow-sm ring-2 ring-inset focus:ring-2 focus:ring-inset bg-whitely-50',
-    'px-4 text-left outline-none',
-    'data-[placeholder]:text-gray-400',
+    'relative flex rtl:flex-row-reverse rtl:text-right w-full items-center justify-between rounded-lg shadow-xs ring-2 ring-inset focus:ring-2 focus:ring-inset bg-whitely-50',
+    'px-4 text-left outline-hidden',
+    'data-placeholder:text-gray-400',
     variantClasses[error ? 'error' : variant],
     sizeClasses[size],
     disabled && 'opacity-40 cursor-not-allowed',
@@ -94,7 +94,7 @@ const Select = forwardRef(({
     'overflow-hidden rounded-lg bg-white shadow-lg',
     'border border-gray-200',
     'z-50',
-    'w-[var(--radix-select-trigger-width)]'
+    'w-(--radix-select-trigger-width)'
   );
 
   const viewportClasses = cn(
@@ -103,9 +103,9 @@ const Select = forwardRef(({
 
   const itemClasses = cn(
     'relative flex rtl:flex-row-reverse rtl:text-right items-center px-4 py-2 text-gray-900',
-    'data-[highlighted]:bg-primary-50 data-[highlighted]:text-primary-900',
-    'data-[disabled]:text-gray-300 data-[disabled]:pointer-events-none',
-    'outline-none cursor-pointer'
+    'data-highlighted:bg-primary-50 data-highlighted:text-primary-900',
+    'data-disabled:text-gray-300 data-disabled:pointer-events-none',
+    'outline-hidden cursor-pointer'
   );
 
   const scrollButtonClasses = cn(

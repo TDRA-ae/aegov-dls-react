@@ -46,11 +46,11 @@ const AccordionItem = React.memo(React.forwardRef(({ value, title, children, ico
       className="border-b border-gray-200 [.accordion-wrapper_&:last-child]:border-0"
     >
       <Header className="w-full">
-        <Trigger className="group flex w-full items-center justify-between pe-3 ps-3 pb-5 pt-5 text-left text-base font-semibold text-gray-900 aria-expanded:text-aegold-600 hover:text-aegold-600 focus:text-aegold-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-400 hover:transition-colors duration-150">
+        <Trigger className="group flex w-full items-center justify-between pe-3 ps-3 pb-5 pt-5 text-left text-base font-semibold text-gray-900 aria-expanded:text-aegold-600 hover:text-aegold-600 focus:text-aegold-600 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-400 hover:transition-colors duration-150">
           {title}
           <Icon
             weight="bold"
-            className="h-5 w-5 shrink-0 text-gray-500 transition-transform duration-200 group-hover:text-primary-600 group-data-[state=open]:[transform:rotate(var(--rotation-deg))]"
+            className="h-5 w-5 shrink-0 text-gray-500 transition-transform duration-200 group-hover:text-primary-600 group-data-[state=open]:transform-[rotate(var(--rotation-deg))]"
             style={{
               '--rotation-deg': `${iconRotateDeg}deg`,
               transition: 'transform 0.2s ease-out'

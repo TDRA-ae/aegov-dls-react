@@ -9,7 +9,7 @@ const ButtonSchema = z.object({
   children: z.any(),
   className: z.string().optional(),
   style: z.enum(['primary', 'secondary'], { message: 'Style must be either primary or secondary' }).optional(),
-  variant: z.enum(['solid', 'soft', 'link', 'outline']).optional(),
+  variant: z.enum(['solid', 'soft', 'link', 'outline-solid']).optional(),
   size: z.enum(['xs', 'sm', 'base', 'lg']).optional(),
   block: z.boolean().optional(),
   isIcon: z.boolean().optional(),
@@ -39,17 +39,17 @@ const style = {
 const button = (styleType) => cva(
   [
     // Base styles
-    'inline-flex flex-shrink-0 cursor-pointer select-none flex-wrap items-center justify-center text-center no-underline transition duration-200 ease-in-out',
+    'inline-flex shrink-0 cursor-pointer select-none flex-wrap items-center justify-center text-center no-underline transition duration-200 ease-in-out',
     // Basic styles
-    'h-12 gap-2 rounded-lg border-2 border-transparent px-6 text-base font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2',
+    'h-12 gap-2 rounded-lg border-2 border-transparent px-6 text-base font-medium focus:outline-hidden focus-visible:ring-2 focus-visible:ring-offset-2',
     // Disabled styles
-    'disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-30 disabled:!shadow-none',
+    'disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-30 disabled:shadow-none!',
   ],
   {
     variants: {
       variant: style[styleType].variant,
       size: {
-        xs: 'h-8 rounded px-4 text-sm',
+        xs: 'h-8 rounded-sm px-4 text-sm',
         sm: 'h-10 rounded-md px-5 text-base',
         base: 'h-12 gap-2 rounded-lg px-6',
         lg: 'h-13 gap-3 px-7 text-lg',

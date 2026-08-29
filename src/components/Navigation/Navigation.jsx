@@ -136,7 +136,7 @@ const NavItem = React.forwardRef(({
                 <li ref={ref} {...props}>
                     <a
                         href={href || "#"}
-                        className="flex items-center justify-center flex-shrink-0 h-14 px-3 focus-visible:ring-primary-support-400 focus-visible:ring-2 focus-visible:ring-inset outline-none"
+                        className="flex items-center justify-center shrink-0 h-14 px-3 focus-visible:ring-primary-support-400 focus-visible:ring-2 focus-visible:ring-inset outline-hidden"
                         aria-label={children}
                         title={tooltipText || children}
                     >
@@ -151,13 +151,13 @@ const NavItem = React.forwardRef(({
     // If it has a dropdown
     if (hasDropdown) {
         return (
-            <Item className="group relative z-[1]">
+            <Item className="group relative z-1">
                 <Trigger 
                     className={twMerge(
                         "group inline-flex rtl:flex-row-reverse items-center gap-2 border-b-2 border-transparent px-3 py-4 font-bold transition-colors",
                         "hover:border-primary-800 hover:text-primary-800",
-                        "[&[data-state=open]]:border-primary-800",
-                        "focus-visible:ring-primary-support-400 focus-visible:ring-2 focus-visible:ring-inset outline-none",
+                        "data-[state=open]:border-primary-800",
+                        "focus-visible:ring-primary-support-400 focus-visible:ring-2 focus-visible:ring-inset outline-hidden",
                         isActive && "border-primary-900 text-primary-900"
                     )}
                 >
@@ -165,7 +165,7 @@ const NavItem = React.forwardRef(({
                     {children}
                     <CaretDown 
                         weight="bold" 
-                        className="h-4 w-4 transition-transform [&[data-state=open]]:rotate-180" 
+                        className="h-4 w-4 transition-transform data-[state=open]:rotate-180" 
                         aria-hidden 
                     />
                 </Trigger>
@@ -188,7 +188,7 @@ const NavItem = React.forwardRef(({
                                                 <li key={itemIndex}>
                                                     <Link 
                                                         href={item.href || "#"} 
-                                                        className="block px-2 py-1.5 text-aeblack-900 rounded hover:bg-aeblack-50 hover:text-primary-700 transition-colors"
+                                                        className="block px-2 py-1.5 text-aeblack-900 rounded-sm hover:bg-aeblack-50 hover:text-primary-700 transition-colors"
                                                     >
                                                         {item.label}
                                                     </Link>
@@ -215,7 +215,7 @@ const NavItem = React.forwardRef(({
                 href={href || "#"}
                 className={twMerge(
                     "inline-flex rtl:flex-row-reverse items-center gap-2 border-b-2 border-transparent px-3 py-4 font-bold transition-colors hover:border-primary-800 hover:text-primary-800",
-                    "focus-visible:ring-primary-support-400 focus-visible:ring-2 focus-visible:ring-inset outline-none",
+                    "focus-visible:ring-primary-support-400 focus-visible:ring-2 focus-visible:ring-inset outline-hidden",
                     isActive && "border-primary-900 text-primary-900"
                 )}
             >
@@ -238,15 +238,15 @@ const MainMenu = React.forwardRef(({ children, className, ...props }, ref) => {
     }
 
     return (
-        <Root className="relative z-[1]" ref={ref} {...props}>
+        <Root className="relative z-1" ref={ref} {...props}>
             <List className={twMerge("flex items-center gap-1 rtl:flex-row-reverse", className)}>
                 {children}
-                <Indicator className="top-full z-[1] flex h-[10px] items-end justify-center overflow-hidden transition-[width,transform_250ms_ease]">
-                    <div className="relative top-[70%] h-[10px] w-[10px] rotate-[45deg] rounded-tl-[2px] bg-white" />
+                <Indicator className="top-full z-1 flex h-[10px] items-end justify-center overflow-hidden transition-[width,transform_250ms_ease]">
+                    <div className="relative top-[70%] h-[10px] w-[10px] rotate-45 rounded-tl-[2px] bg-white" />
                 </Indicator>
             </List>
             <div className="absolute top-full left-0 w-full">
-                {/* <Viewport className="relative mt-[10px] h-[var(--radix-navigation-menu-viewport-height)] w-[var(--radix-navigation-menu-viewport-width)] origin-[top_center] overflow-hidden rounded-[6px] bg-white transition-[width,_height] duration-300" /> */}
+                {/* <Viewport className="relative mt-[10px] h-(--radix-navigation-menu-viewport-height) w-(--radix-navigation-menu-viewport-width) origin-[top_center] overflow-hidden rounded-[6px] bg-white transition-[width,height] duration-300" /> */}
             </div>
         </Root>
     );

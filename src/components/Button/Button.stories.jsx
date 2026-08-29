@@ -7,7 +7,7 @@ export default {
   argTypes: {
     variant: {
       control: 'select',
-      options: ['solid', 'soft', 'link', 'outline'],
+      options: ['solid', 'soft', 'link', 'outline-solid'],
     },
     style: {
       control: 'select',

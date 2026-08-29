@@ -5,7 +5,7 @@ import { z } from 'zod'
 import { cn } from '../../utils'
 
 const sizeSchema = z.enum(['xs', 'sm', 'base', 'lg', 'xl', '2xl', '3xl'])
-const variantSchema = z.enum(['square', 'rounded'])
+const variantSchema = z.enum(['square', 'rounded-sm'])
 const statusSchema = z.enum(['online', 'offline', 'none'])
 
 const sizeStyles = {
@@ -54,7 +54,7 @@ const Avatar = ({
         className={cn(
           'relative inline-flex items-center justify-center overflow-hidden',
           sizeStyles[size],
-          variant === 'rounded' ? 'rounded-full' : borderRadiusStyles[size],
+          variant === 'rounded-sm' ? 'rounded-full' : borderRadiusStyles[size],
           className
         )}
         {...props}

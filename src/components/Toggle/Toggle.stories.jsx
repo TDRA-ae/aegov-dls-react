@@ -140,8 +140,8 @@ export const WithCustomIcons = {
         {...args}
         checked={checked}
         onCheckedChange={setChecked}
-        checkedIcon={<Check className="mt-[1px] ml-[1px] h-4 w-4 text-gray-500" />}
-        uncheckedIcon={<X className="mt-[1px] ml-[1px] h-4 w-4 text-gray-500" />}
+        checkedIcon={<Check className="mt-px ml-px h-4 w-4 text-gray-500" />}
+        uncheckedIcon={<X className="mt-px ml-px h-4 w-4 text-gray-500" />}
         label="I agree with the terms and conditions"
       />
     );
