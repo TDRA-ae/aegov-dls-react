@@ -9,13 +9,13 @@ const ButtonSchema = z.object({
   children: z.any(),
   className: z.string().optional(),
   style: z.enum(['primary', 'secondary'], { message: 'Style must be either primary or secondary' }).optional(),
-  variant: z.enum(['solid', 'soft', 'link', 'outline-solid']).optional(),
+  variant: z.enum(['solid', 'soft', 'link', 'outline']).optional(),
   size: z.enum(['xs', 'sm', 'base', 'lg']).optional(),
   block: z.boolean().optional(),
   isIcon: z.boolean().optional(),
   asChild: z.boolean().optional(),
   disabled: z.boolean().optional(),
-});
+}).passthrough();
 
 const style = {
   primary: {

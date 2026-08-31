@@ -15,7 +15,7 @@ export default {
     },
     variant: {
       control: 'radio',
-      options: ['square', 'rounded-sm']
+      options: ['square', 'rounded']
     },
     status: {
       control: 'radio',

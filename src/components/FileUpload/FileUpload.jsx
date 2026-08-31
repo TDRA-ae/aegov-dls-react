@@ -147,55 +147,6 @@ export function FileUpload({
   const [previewUrl, setPreviewUrl] = React.useState(null)
   const fileInputRef = React.useRef(null)
   
-  // Dropzone configuration
-  const onDrop = React.useCallback((acceptedFiles, rejectedFiles) => {
-    if (rejectedFiles?.length > 0) {
-      // Handle rejected files
-      const error = rejectedFiles[0].errors[0];
-      if (error.code === 'file-too-large') {
-        setError('File is too large (max 50MB)');
-      } else if (error.code === 'file-invalid-type') {
-        setError(`Only ${Object.keys(acceptedFileTypes).map(type => type.split('/')[1].toUpperCase()).join(', ')} files are allowed`);
-      } else {
-        setError(error.message);
-      }
-      return;
-    }
-
-    handleFiles(acceptedFiles);
-  }, [acceptedFileTypes, handleFiles]);
-
-  const { getRootProps, getInputProps, isDragActive } = useDropzone({
-    accept: acceptedFileTypes,
-    maxSize: MAX_FILE_SIZE,
-    disabled,
-    maxFiles: maxFiles - selectedFiles.length,
-    onDrop,
-    noClick: variant !== 'dragDrop',
-    multiple: maxFiles > 1
-  })
-
-  // Variant validation
-  React.useEffect(() => {
-    if (variant === 'withPreview') {
-      if (maxFiles !== 1) {
-        console.warn('withPreview variant only supports single file upload')
-      }
-      if (!Object.keys(acceptedFileTypes).every(type => type.startsWith('image/'))) {
-        console.warn('withPreview variant only supports image files')
-      }
-    }
-  }, [variant, maxFiles, acceptedFileTypes])
-
-  // Cleanup preview URL
-  React.useEffect(() => {
-    return () => {
-      if (previewUrl) {
-        URL.revokeObjectURL(previewUrl)
-      }
-    }
-  }, [previewUrl])
-
   // Handlers
   const handleFiles = React.useCallback((files) => {
     try {
@@ -239,6 +190,55 @@ export function FileUpload({
       setError(err.message);
     }
   }, [maxFiles, selectedFiles.length, acceptedFileTypes, variant, onFilesSelected]);
+
+  // Dropzone configuration
+  const onDrop = React.useCallback((acceptedFiles, rejectedFiles) => {
+    if (rejectedFiles?.length > 0) {
+      // Handle rejected files
+      const error = rejectedFiles[0].errors[0];
+      if (error.code === 'file-too-large') {
+        setError('File is too large (max 50MB)');
+      } else if (error.code === 'file-invalid-type') {
+        setError(`Only ${Object.keys(acceptedFileTypes).map(type => type.split('/')[1].toUpperCase()).join(', ')} files are allowed`);
+      } else {
+        setError(error.message);
+      }
+      return;
+    }
+
+    handleFiles(acceptedFiles);
+  }, [acceptedFileTypes, handleFiles]);
+
+  const { getRootProps, getInputProps, isDragActive } = useDropzone({
+    accept: acceptedFileTypes,
+    maxSize: MAX_FILE_SIZE,
+    disabled,
+    maxFiles: maxFiles - selectedFiles.length,
+    onDrop,
+    noClick: variant !== 'dragDrop',
+    multiple: maxFiles > 1
+  });
+
+  // Variant validation
+  React.useEffect(() => {
+    if (variant === 'withPreview') {
+      if (maxFiles !== 1) {
+        console.warn('withPreview variant only supports single file upload');
+      }
+      if (!Object.keys(acceptedFileTypes).every(type => type.startsWith('image/'))) {
+        console.warn('withPreview variant only supports image files');
+      }
+    }
+  }, [variant, maxFiles, acceptedFileTypes]);
+
+  // Cleanup preview URL
+  React.useEffect(() => {
+    return () => {
+      if (previewUrl) {
+        URL.revokeObjectURL(previewUrl);
+      }
+    };
+  }, [previewUrl]);
 
   const handleFileSelect = (event) => {
     handleFiles(event.target.files)

@@ -1,8 +1,5 @@
 @import 'tailwindcss';
 
-@plugin '@tailwindcss/forms';
-@plugin '@tailwindcss/typography';
-
 @utility container {
   margin-inline: auto;
   padding-inline: 0.625rem;
