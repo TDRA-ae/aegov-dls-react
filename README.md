@@ -13,6 +13,25 @@
 
 # The United Arab Emirates Design System - React
 
+> [!CAUTION]
+> **This repository is no longer maintained and is no longer valid.**
+>
+> The `@aegov/design-system-react` package (v1.x) published from this repository is deprecated and will not receive any further updates, bug fixes or security patches.
+>
+> **All users must move to the new React library, [`@aegov/designsystem-react`](https://www.npmjs.com/package/@aegov/designsystem-react), version 4.0.x.**
+>
+> ```bash
+> npm uninstall @aegov/design-system-react
+> npm install @aegov/designsystem-react@^4.0.0
+> ```
+
+> [!WARNING]
+> **Moving to version 4.0.x is a breaking change.** The new library is a complete rewrite with a different package name, component names, props and setup. It is not a drop-in replacement: review and update your code before switching, and test your application thoroughly afterwards.
+>
+> For documentation on the new library, visit [UAE Design System](https://designsystem.gov.ae).
+
+---
+
 The design system has been created based on research and information collected from in-depth studies conducted on user behaviour and benchmarking best practices.
 
 The purpose of the design system is to create a set of components, blocks and patterns with detailed guidelines on how to create UI for websites and application of Federal Government Entities (FGE's) of the United Arab Emirates. This system is designed primarily for content specialists, user interface (UI) designers, developers, user researchers and digital operations teams of FGE's.
@@ -33,7 +52,10 @@ A survey amongst designers and developers working directly or indirectly for Fed
 
 For full documentation, visit [UAE Design System](https://designsystem.gov.ae).
 
-### How to install the plugin.
+### How to install the plugin (deprecated)
+
+> [!NOTE]
+> The instructions below are kept for reference only. Install [`@aegov/designsystem-react@^4.0.0`](https://www.npmjs.com/package/@aegov/designsystem-react) instead.
 
 If you want to install the package via the NPM CLI, you can use the following:
 
