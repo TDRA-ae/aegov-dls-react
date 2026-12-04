@@ -40,7 +40,7 @@ const ToastComponent = ({ children, duration = 5000, showToast = false }) => {
           bg-white rounded-lg shadow-lg p-4
           data-[state=open]:animate-slideIn
           data-[state=closed]:animate-hide
-          data-[swipe=move]:translate-x-[var(--radix-toast-swipe-move-x)]
+          data-[swipe=move]:translate-x-(--radix-toast-swipe-move-x)
           data-[swipe=cancel]:translate-x-0
           data-[swipe=end]:animate-swipeOut
           border border-gray-200
@@ -61,7 +61,7 @@ const ToastComponent = ({ children, duration = 5000, showToast = false }) => {
         </div>
       </Toast.Root>
 
-      <Toast.Viewport className="fixed bottom-0 right-0 flex flex-col p-4 gap-2 w-[400px] max-w-[100vw] m-0 list-none z-50 outline-none" />
+      <Toast.Viewport className="fixed bottom-0 right-0 flex flex-col p-4 gap-2 w-[400px] max-w-[100vw] m-0 list-none z-50 outline-hidden" />
     </Toast.Provider>
   );
 };

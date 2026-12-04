@@ -55,7 +55,7 @@ const styles = {
     default: '',
     news: 'group',
     service: 'hover:bg-primary-50',
-    creative: 'relative after:absolute after:inset-0 after:w-full after:h-full after:bg-gradient-to-t after:from-primary-700 overflow-hidden'
+    creative: 'relative after:absolute after:inset-0 after:w-full after:h-full after:bg-linear-to-t after:from-primary-700 overflow-hidden'
   }
 };
 
@@ -147,7 +147,7 @@ const Stack = React.forwardRef((props, ref) => {
         return React.cloneElement(child, {
           className: twMerge(
             child.props.className,
-            collapsed && '-ml-[1px] -mt-[1px] rtl:-mr-[1px] rtl:-mb-[1px]',
+            collapsed && '-ml-px -mt-px rtl:-mr-px rtl:-mb-px',
             collapsed && 'rounded-none',
             collapsed && direction === 'horizontal' && [
               isFirst && 'rounded-l-xl ml-0 rtl:rounded-r-xl rtl:rounded-l-none',

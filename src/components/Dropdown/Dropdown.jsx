@@ -29,7 +29,7 @@ const DropdownItem = React.forwardRef(({ label, value, icon: Icon, onSelect }, r
     ref={ref}
     value={value}
     className={`
-      relative flex items-center gap-3 px-3 py-3 text-sm text-gray-700 outline-none transition-colors 
+      relative flex items-center gap-3 px-3 py-3 text-sm text-gray-700 outline-hidden transition-colors 
       hover:bg-gray-50 hover:text-gray-900 focus:bg-gray-50 focus:text-gray-900 
       disabled:pointer-events-none disabled:opacity-50
     `}

@@ -138,8 +138,8 @@ const RangeSlider = React.forwardRef((props, ref) => {
           </Track>
           <Thumb
             className={twMerge(
-              'block rounded-full border-2 bg-white shadow-sm transition-colors',
-              'focus:outline-none focus:ring-2 focus:ring-offset-2',
+              'block rounded-full border-2 bg-white shadow-xs transition-colors',
+              'focus:outline-hidden focus:ring-2 focus:ring-offset-2',
               'disabled:pointer-events-none disabled:opacity-50',
               sizeStyles[size].thumb,
               variantStyles[variant].thumb

@@ -46,7 +46,7 @@ const Input = forwardRef(({
   };
 
   const inputContainerClasses = cn(
-    'relative flex rounded-lg shadow-sm ring-2 ring-inset focus-within:ring-2 focus-within:ring-inset bg-whitely-50',
+    'relative flex rounded-lg shadow-xs ring-2 ring-inset focus-within:ring-2 focus-within:ring-inset bg-whitely-50',
     variantClasses[error ? 'error' : variant],
     disabled && 'opacity-40',
     className
@@ -54,7 +54,7 @@ const Input = forwardRef(({
 
   const inputClasses = cn(
     'w-full flex-1 border-0 bg-transparent ps-4 text-gray-900 placeholder:text-gray-400',
-    'focus:ring-0 outline-none disabled:cursor-not-allowed',
+    'focus:ring-0 outline-hidden disabled:cursor-not-allowed',
     sizeClasses[size],
     prefix && 'pl-1.5',
     suffix && 'pr-1.5'
@@ -64,7 +64,7 @@ const Input = forwardRef(({
     <button
       type="button"
       onClick={() => setShowPassword(!showPassword)}
-      className="pr-4 rtl:pl-4 text-gray-400 hover:text-gray-600 focus:outline-none"
+      className="pr-4 rtl:pl-4 text-gray-400 hover:text-gray-600 focus:outline-hidden"
     >
       {showPassword ? (
         <EyeSlash className="h-6 w-6" />

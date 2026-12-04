@@ -113,7 +113,7 @@ export const CreativeCard = {
         <img 
           src="https://placehold.co/800x600/png" 
           alt="Creative" 
-          className="w-full h-[33.5rem] object-cover"
+          className="w-full h-134 object-cover"
         />
         <div className="absolute inset-x-0 bottom-0 z-10 p-7">
           <h2 className="text-[2.5rem] leading-[1.15] font-extrabold text-white">
@@ -226,7 +226,7 @@ export const ImageOnLeft = {
     className: 'p-0',
     children: (
       <div className="flex flex-col md:flex-row items-stretch gap-0">
-        <div className="flex-shrink-0 w-full md:w-1/3">
+        <div className="shrink-0 w-full md:w-1/3">
           <img
             src="https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=400&q=80"
             alt="Plant growing on keyboard"

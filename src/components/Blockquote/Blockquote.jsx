@@ -31,7 +31,7 @@ const Blockquote = ({ children, cite, author, authorTitle, style = 'soft' }) => 
         <blockquote
             cite={cite}
             className={`relative p-6 text-base font-medium text-gray-800 ${style === 'solid'
-                ? 'bg-primary-50 border-l-[10px] rtl:border-l-0 rtl:border-r-[10px] border-primary-500 ps-10 pe-10'
+                ? 'bg-primary-50 border-l-10 rtl:border-l-0 rtl:border-r-10 border-primary-500 ps-10 pe-10'
                 : 'pl-14 rtl:pl-0 rtl:pr-14'
                 }`}
         >

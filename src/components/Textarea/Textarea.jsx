@@ -39,7 +39,7 @@ const Textarea = forwardRef(({
   };
 
   const textareaContainerClasses = cn(
-    'relative flex rounded-lg shadow-sm ring-2 ring-inset focus-within:ring-2 focus-within:ring-inset bg-whitely-50',
+    'relative flex rounded-lg shadow-xs ring-2 ring-inset focus-within:ring-2 focus-within:ring-inset bg-whitely-50',
     variantClasses[error ? 'error' : variant],
     disabled && 'opacity-40',
     className
@@ -47,7 +47,7 @@ const Textarea = forwardRef(({
 
   const textareaClasses = cn(
     'w-full flex-1 border-0 bg-transparent px-4 text-gray-900 placeholder:text-gray-400',
-    'focus:ring-0 outline-none disabled:cursor-not-allowed resize-none',
+    'focus:ring-0 outline-hidden disabled:cursor-not-allowed resize-none',
     sizeClasses[size]
   );
 

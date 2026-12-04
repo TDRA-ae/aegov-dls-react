@@ -43,7 +43,7 @@ const getBaseClasses = (variant, position, className) => twMerge(
 
 // Helper function to get action classes
 const getActionClasses = (variant) => twMerge(
-  'inline-flex items-center gap-2 font-medium underline underline-offset-1 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 rounded-sm whitespace-nowrap',
+  'inline-flex items-center gap-2 font-medium underline underline-offset-1 hover:underline focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-offset-2 rounded-xs whitespace-nowrap',
   actionStyles[variant]
 );
 
@@ -85,7 +85,7 @@ const Banner = ({
     return (
       <button
         onClick={onDismiss}
-        className="p-0.5 hover:opacity-60 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-slate-400 rounded"
+        className="p-0.5 hover:opacity-60 focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-slate-400 rounded-sm"
         aria-label="Dismiss"
       >
         <X weight="bold" className="w-5 h-5" />
@@ -95,7 +95,7 @@ const Banner = ({
 
   const renderContent = () => (
     <>
-      <div className={`flex flex-col md:flex-row gap-3 ${centered ? 'justify-center' : 'justify-start'} flex-grow`}>
+      <div className={`flex flex-col md:flex-row gap-3 ${centered ? 'justify-center' : 'justify-start'} grow`}>
         <div className={`${centered ? 'text-center' : 'text-left'}`}>{children}</div>
         <div className={`flex items-center ${centered ? 'justify-center' : 'justify-start'} gap-3`}>
           {renderAction()}
@@ -114,7 +114,7 @@ const Banner = ({
   return (
     <div className={baseClasses} role="alert" tabIndex={isNotice ? '-1' : undefined}>
       {isNotice ? (
-        <div className="py-4 max-w-screen-lg">
+        <div className="py-4 max-w-(--breakpoint-lg)">
           {title && <h2 className="mb-4 text-xl font-bold text-slate-800">{title}</h2>}
           <p className="font-normal text-slate-800 mb-0">{children}</p>
         </div>

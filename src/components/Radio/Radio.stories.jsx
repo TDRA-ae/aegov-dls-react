@@ -162,7 +162,7 @@ export const Controlled = () => {
         <RadioItem value="controlled2">Option 2</RadioItem>
         <RadioItem value="controlled3">Option 3</RadioItem>
       </Radio>
-      <div className="mt-4 p-4 bg-slate-100 rounded">
+      <div className="mt-4 p-4 bg-slate-100 rounded-sm">
         <p>Selected value: <strong>{value}</strong></p>
       </div>
     </div>

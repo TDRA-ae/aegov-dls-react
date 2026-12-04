@@ -82,7 +82,7 @@ const sizeStyles = {
 const AlertContent = ({ variantStyle, sizeStyle, title, children, action, style, showIcon=true }) => (
   <>
     {showIcon && (
-      <div className="flex-shrink-0">
+      <div className="shrink-0">
         <variantStyle.icon className={cn('fill-current', sizeStyle.icon)} weight="fill" />
       </div>
     )}
@@ -96,7 +96,7 @@ const AlertContent = ({ variantStyle, sizeStyle, title, children, action, style,
         <div className={action ? 'flex justify-between items-start gap-6' : ''}>
           <div>{children}</div>
           {action && (
-            <div className={cn('flex-shrink-0', sizeStyle.text === 'text-lg' ? 'text-base' : 'text-sm')}>
+            <div className={cn('shrink-0', sizeStyle.text === 'text-lg' ? 'text-base' : 'text-sm')}>
               <a
                 href={action.href}
                 className={cn(
@@ -137,7 +137,7 @@ export const Alert = (props) => {
     <div
       role="alert"
       className={cn(
-        'relative flex items-start rounded',
+        'relative flex items-start rounded-sm',
         styleVariant,
         sizeStyle.container,
         className
@@ -158,7 +158,7 @@ export const Alert = (props) => {
           onClick={onDismiss} 
           aria-label="Close"
           className={
-            'flex-shrink-0 rounded-full hover:opacity-50 transition-opacity duration-200'
+            'shrink-0 rounded-full hover:opacity-50 transition-opacity duration-200'
           }
         >
           <X className={cn(sizeStyle.icon, style === 'solid' ? 'text-whitely-50' : '')} />
