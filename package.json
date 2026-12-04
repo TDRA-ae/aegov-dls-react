@@ -3,6 +3,7 @@
   "version": "1.1.2",
   "description": "A design system for the Government of the United Arab Emirates. Extending the original design system released as @aegov/design-system, this is the package specefically created for the ReactJs enviornment.",
   "main": "dist/index.js",
+  "types": "dist/index.d.ts",
   "style": "dist/styles/tailwind.css",
   "scripts": {
     "storybook": "storybook dev -p 6006",
