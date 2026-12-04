@@ -86,6 +86,15 @@ The design system also includes:
 - [Assets, tools and templates](https://designsystem.gov.ae/resources/assets-and-tools)
 - [Roadmap of development](https://designsystem.gov.ae/resources/roadmap)
 
+## Community Maintained Versions
+
+### Angular
+
+A community-maintained Angular port of this React package is available:
+
+- **NPM Package**: [aegov-dls-angular](https://www.npmjs.com/package/aegov-dls-angular)
+- **GitHub Repository**: [umrbrwn/aegov-dls-angular](https://github.com/umrbrwn/aegov-dls-angular)
+
 ## Report an issue
 
 To report a bug, an issue and for help, you can [submit an issue](https://github.com/TDRA-ae/aegov-dls-react/issues) on GitHub. We also encourage you to join our [GitHub discussions](https://github.com/orgs/TDRA-ae/discussions) for help from the community. For more information and details, you can also visit [tdra.gov.ae](https://tdra.gov.ae)
